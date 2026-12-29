@@ -22,6 +22,7 @@ var _next_unit_id: int = 1
 var _player_summoner: UnitFacade
 var _enemy_summoner: UnitFacade
 var _summoner_gold_given: bool = false
+var _test_mode: bool = false
 
 
 func setup(run: RunState, catalog: GameCatalog, gold: GoldService, upgrades: StatUpgradeService, bonuses: TypeBonusService) -> void:
@@ -31,7 +32,38 @@ func setup(run: RunState, catalog: GameCatalog, gold: GoldService, upgrades: Sta
 	_gold = gold
 	_upgrades = upgrades
 	_bonuses = bonuses
+	_test_mode = false
 	_rng.randomize()
+
+
+func setup_test(catalog: GameCatalog) -> void:
+	_run = null
+	_catalog = catalog
+	_rules = catalog.open_rules
+	_gold = null
+	_upgrades = null
+	_bonuses = null
+	_test_mode = true
+	_rng.randomize()
+
+
+func start_test_pair(player: UnitFacade, dummy: UnitFacade) -> void:
+	units.clear()
+	_next_unit_id = 1
+	active = true
+	_summoner_gold_given = false
+	_player_summoner = player if player != null and player.is_player_hero else null
+	_enemy_summoner = null
+	if player != null:
+		player.unit_id = _take_id()
+		units.append(player)
+		unit_spawned.emit(player)
+	if dummy != null:
+		dummy.unit_id = _take_id()
+		units.append(dummy)
+		unit_spawned.emit(dummy)
+	_refresh_passives()
+	combat_started.emit()
 
 
 func is_active() -> bool:
@@ -79,7 +111,8 @@ func debug_force_lose() -> void:
 func tick(delta: float) -> void:
 	if not active:
 		return
-	_refresh_live_stats()
+	if not _test_mode:
+		_refresh_live_stats()
 	_refresh_passives()
 	for unit in units:
 		unit.tick_status(delta)
@@ -126,7 +159,7 @@ func _spawn_enemy_team(room: RoomData) -> void:
 	var summoner := UnitFacade.new()
 	var title := "Саммонер"
 	if species != null:
-		title = "Саммонер · %s" % species.display_name
+		title = species.display_name
 	summoner.setup_unit(_take_id(), GameIds.SIDE_ENEMY, title, summoner_stats, true, false)
 	summoner.species_id = room.enemy_summoner_species
 	summoner.rank = 3
@@ -195,7 +228,9 @@ func _try_basic(unit: UnitFacade) -> void:
 	unit.attack_handler.cooldown = 1.0 / unit.current_attack_speed()
 	_perform_attack(unit, ability, false)
 	if unit.is_player_hero and unit.hero_def != null and unit.hero_def.extra_attack_per_familiar:
-		var familiars := int(_bonuses.player_bonuses().get("familiars", 0))
+		var familiars := 0
+		if not _test_mode and _bonuses != null:
+			familiars = int(_bonuses.player_bonuses().get("familiars", 0))
 		var chance := _rules.fox_extra_attack_chance_per_familiar * float(familiars)
 		if _rng.randf() < chance:
 			_perform_attack(unit, ability, false)
@@ -328,11 +363,12 @@ func _perform_aoe(unit: UnitFacade, ability: PetAbilityDef) -> void:
 func _compute_raw(unit: UnitFacade, ability: PetAbilityDef, target: UnitFacade, damage_scale: float) -> float:
 	var raw := unit.stats.magic if ability.uses_magic else unit.stats.attack
 	raw *= damage_scale
-	var bonuses := _side_bonuses(unit.side)
-	if ability.uses_magic:
-		raw *= _bonuses.nature_multiplier(bonuses)
-	if unit.is_player_hero:
-		raw *= _bonuses.companion_multiplier(bonuses)
+	if not _test_mode:
+		var bonuses := _side_bonuses(unit.side)
+		if ability.uses_magic:
+			raw *= _bonuses.nature_multiplier(bonuses)
+		if unit.is_player_hero:
+			raw *= _bonuses.companion_multiplier(bonuses)
 	if unit.formation_allies > 0:
 		raw *= 1.0 + _rules.pikeman_formation_per_ally * float(unit.formation_allies)
 	if unit.song_bonus > 0.0:
@@ -347,6 +383,8 @@ func _after_hit(attacker: UnitFacade, target: UnitFacade, _dealt: float) -> void
 	if attacker.has_passive(&"rend"):
 		var stacks := int(attacker.rend_by_target.get(target.unit_id, 0))
 		attacker.rend_by_target[target.unit_id] = stacks + 1
+	if _test_mode or _gold == null:
+		return
 	if not target.alive:
 		if target.side == GameIds.SIDE_ENEMY and not target.is_summoner:
 			_gold.grant_pet_down()
@@ -356,6 +394,8 @@ func _after_hit(attacker: UnitFacade, target: UnitFacade, _dealt: float) -> void
 
 
 func _grant_attack_gold(unit: UnitFacade) -> void:
+	if _test_mode or _gold == null:
+		return
 	if unit.side == GameIds.SIDE_PLAYER:
 		_gold.grant_attack()
 
@@ -444,17 +484,19 @@ func _consume_griffin_slow(unit: UnitFacade) -> void:
 
 
 func _side_bonuses(side: StringName) -> Dictionary:
+	if _test_mode or _bonuses == null:
+		return {}
 	var species: Array[StringName] = []
 	for unit in _alive_of(side):
 		if not unit.is_summoner or side == GameIds.SIDE_ENEMY:
 			if not unit.is_player_hero:
 				species.append(unit.species_id)
-	var hero: HeroDef = _run.hero_def() if side == GameIds.SIDE_PLAYER else null
+	var hero: HeroDef = _run.hero_def() if side == GameIds.SIDE_PLAYER and _run != null else null
 	return _bonuses.bonus_levels(species, hero)
 
 
 func _check_end() -> void:
-	if not active:
+	if not active or _test_mode:
 		return
 	if _player_summoner != null and not _player_summoner.alive:
 		active = false

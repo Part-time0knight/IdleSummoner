@@ -32,20 +32,50 @@ func summoner_stats() -> StatBlock:
 
 
 func pet_stats(pet: PetInstance) -> StatBlock:
+	var own := pet_own_stats(pet)
+	var bonus := pet_summoner_bonus(pet)
+	var block := StatBlock.new()
+	block.attack = own.attack + bonus.attack
+	block.defense = own.defense + bonus.defense
+	block.attack_speed = own.attack_speed + bonus.attack_speed
+	block.max_hp = own.max_hp + bonus.max_hp
+	block.magic = own.magic + bonus.magic
+	block.crit_chance = own.crit_chance + bonus.crit_chance
+	block.crit_mult = own.crit_mult + bonus.crit_mult
+	block.charisma = 0
+	return block
+
+
+func pet_own_stats(pet: PetInstance) -> StatBlock:
 	var species := _catalog.pets.by_id(pet.species_id)
 	var rarity := _catalog.rarity_block(species.rarity if species else GameIds.RARITY_COMMON)
+	var block := StatBlock.new()
+	block.attack = _pet_own(rarity.attack, pet, GameIds.STAT_ATTACK)
+	block.defense = _pet_own(rarity.defense, pet, GameIds.STAT_DEFENSE)
+	block.attack_speed = _pet_own(rarity.attack_speed, pet, GameIds.STAT_ATTACK_SPEED)
+	block.max_hp = _pet_own(rarity.hp, pet, GameIds.STAT_HP)
+	block.magic = _pet_own(rarity.magic, pet, GameIds.STAT_MAGIC)
+	block.crit_chance = _pet_own(rarity.crit_chance, pet, GameIds.STAT_CRIT_CHANCE)
+	var own_mult_bonus := float(pet.upgrade_count(GameIds.STAT_CRIT_MULT)) * _stats.growth_of(GameIds.STAT_CRIT_MULT)
+	block.crit_mult = rarity.crit_mult + own_mult_bonus
+	block.charisma = 0
+	return block
+
+
+func pet_summoner_bonus(pet: PetInstance) -> StatBlock:
 	var summoner := summoner_stats()
 	var share := _stats.pet_half_share
 	var block := StatBlock.new()
-	block.attack = _pet_own(rarity.attack, pet, GameIds.STAT_ATTACK) + summoner.attack * share
-	block.defense = _pet_own(rarity.defense, pet, GameIds.STAT_DEFENSE) + summoner.defense * share
-	block.attack_speed = _pet_own(rarity.attack_speed, pet, GameIds.STAT_ATTACK_SPEED) + summoner.attack_speed * share
-	block.max_hp = _pet_own(rarity.hp, pet, GameIds.STAT_HP) + summoner.max_hp * share
-	block.magic = _pet_own(rarity.magic, pet, GameIds.STAT_MAGIC) + summoner.magic * share
-	block.crit_chance = _pet_own(rarity.crit_chance, pet, GameIds.STAT_CRIT_CHANCE) + summoner.crit_chance * share
-	var own_mult_bonus := float(pet.upgrade_count(GameIds.STAT_CRIT_MULT)) * _stats.growth_of(GameIds.STAT_CRIT_MULT)
-	block.crit_mult = rarity.crit_mult + (summoner.crit_mult - 1.0) * share + own_mult_bonus
+	block.attack = summoner.attack * share
+	block.defense = summoner.defense * share
+	block.attack_speed = summoner.attack_speed * share
+	block.max_hp = summoner.max_hp * share
+	block.magic = summoner.magic * share
+	block.crit_chance = summoner.crit_chance * share
+	block.crit_mult = (summoner.crit_mult - 1.0) * share
 	block.charisma = 0
+	if pet == null:
+		return block
 	return block
 
 
@@ -93,6 +123,22 @@ func price_for_summoner(stat_id: StringName) -> int:
 
 func price_for_pet(pet: PetInstance, stat_id: StringName) -> int:
 	return _stats.price_after_purchases(stat_id, pet.upgrade_count(stat_id))
+
+
+func summoner_has_affordable_upgrade() -> bool:
+	for stat_id in GameIds.all_upgrade_stats(true):
+		if _gold.can_afford(price_for_summoner(stat_id)):
+			return true
+	return false
+
+
+func pet_has_affordable_upgrade(pet: PetInstance) -> bool:
+	if pet == null:
+		return false
+	for stat_id in GameIds.all_upgrade_stats(false):
+		if _gold.can_afford(price_for_pet(pet, stat_id)):
+			return true
+	return false
 
 
 func try_upgrade_summoner(stat_id: StringName) -> bool:

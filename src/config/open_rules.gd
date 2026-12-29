@@ -43,3 +43,5 @@ extends Resource
 @export var nature_chaos_magic_per_level: float = 0.10
 @export var appear_seconds: float = 0.25
 @export var debug_skip_enabled: bool = true
+@export var creature_test_unit_rank: int = 1
+@export var creature_test_dummy_id: StringName = &"pikeman"

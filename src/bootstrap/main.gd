@@ -8,7 +8,7 @@ extends Control
 ## Вложенные FSM: unit; window machine in view
 ## Вью: hero select, room/doors, battlefield, gold/upgrade HUD, pet pick, retinue, victory
 ## Инпут: hero pick, door, pet pick, upgrade, field/retinue, merge
-## Конфиг: stats, prices, pet catalog, heroes, room gen, prototype numbers, sprites, JSON арены map-19x10, кадры факелов
+## Конфиг: stats, prices, pet catalog, heroes, room gen, prototype numbers, sprites, JSON арены map-19x10, кадры факелов и флагов
 ## Инфраструктура: нет
 ## Сборка: main.tscn
 
@@ -22,7 +22,7 @@ var debug_input: DebugInput
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	catalog = CatalogLoader.new().load_catalog()
 	session = GameSession.new()
 	session.setup(catalog)

@@ -35,6 +35,8 @@ enabled=PackedStringArray("res://addons/godot_mcp/plugin.cfg")
 [gui]
 
 common/auto_focus_strategy=1
+theme/custom_font="res://assets/ui/Font/Monocraft.otf"
+theme/custom_font_size=24
 
 [importer_defaults]
 

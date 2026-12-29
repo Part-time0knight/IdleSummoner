@@ -65,6 +65,43 @@ static func first_frame(sheet: SpriteSheetRef) -> Texture2D:
 	return idle[0]
 
 
+static func opaque_bounds(texture: Texture2D) -> Rect2i:
+	if texture == null:
+		return Rect2i()
+	var image: Image = null
+	var origin := Vector2i.ZERO
+	var size := Vector2i(texture.get_width(), texture.get_height())
+	if texture is AtlasTexture:
+		var atlas_tex := texture as AtlasTexture
+		if atlas_tex.atlas != null:
+			image = atlas_tex.atlas.get_image()
+			origin = Vector2i(int(atlas_tex.region.position.x), int(atlas_tex.region.position.y))
+			size = Vector2i(int(atlas_tex.region.size.x), int(atlas_tex.region.size.y))
+	if image == null:
+		image = texture.get_image()
+		origin = Vector2i.ZERO
+		if image != null:
+			size = Vector2i(image.get_width(), image.get_height())
+	if image == null or size.x <= 0 or size.y <= 0:
+		return Rect2i()
+	var min_x := size.x
+	var min_y := size.y
+	var max_x := -1
+	var max_y := -1
+	var x1 := mini(image.get_width(), origin.x + size.x)
+	var y1 := mini(image.get_height(), origin.y + size.y)
+	for y in range(origin.y, y1):
+		for x in range(origin.x, x1):
+			if image.get_pixel(x, y).a > 0.1:
+				min_x = mini(min_x, x - origin.x)
+				min_y = mini(min_y, y - origin.y)
+				max_x = maxi(max_x, x - origin.x)
+				max_y = maxi(max_y, y - origin.y)
+	if max_x < min_x or max_y < min_y:
+		return Rect2i()
+	return Rect2i(min_x, min_y, max_x - min_x + 1, max_y - min_y + 1)
+
+
 static func sheet_frames(texture: Texture2D, cell: Vector2i, row: int = 0) -> Array[AtlasTexture]:
 	var result: Array[AtlasTexture] = []
 	if texture == null or cell.x <= 0 or cell.y <= 0:

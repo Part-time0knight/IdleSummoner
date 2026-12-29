@@ -268,7 +268,31 @@ func _load_dungeon_room(atlas: Texture2D) -> DungeonRoomConfig:
 		room.front_torch_frames = _torch_frames("torch")
 	if room.side_torch_frames.is_empty():
 		room.side_torch_frames = _torch_frames("side_torch")
+	if room.flag_frames.is_empty():
+		room.flag_frames = _flag_frames()
 	return room
+
+
+func _prepare_pixel_font(font: Font) -> void:
+	var file := font as FontFile
+	if file == null:
+		return
+	file.antialiasing = TextServer.FONT_ANTIALIASING_NONE
+	file.hinting = TextServer.HINTING_NONE
+	file.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
+	file.force_autohinter = false
+	file.generate_mipmaps = false
+
+
+func _coin_frames() -> Array[Texture2D]:
+	var frames: Array[Texture2D] = []
+	for i in range(1, 5):
+		var path := "res://assets/dungeon/items and trap_animation/coin/coin_%d.png" % i
+		if ResourceLoader.exists(path):
+			var frame := load(path) as Texture2D
+			if frame != null:
+				frames.append(frame)
+	return frames
 
 
 func _torch_frames(prefix: String) -> Array[Texture2D]:
@@ -282,13 +306,100 @@ func _torch_frames(prefix: String) -> Array[Texture2D]:
 	return frames
 
 
+func _flag_frames() -> Array[Texture2D]:
+	var frames: Array[Texture2D] = []
+	for i in range(1, 5):
+		var path := "res://assets/dungeon/items and trap_animation/flag/flag_%d.png" % i
+		if ResourceLoader.exists(path):
+			var frame := load(path) as Texture2D
+			if frame != null:
+				frames.append(frame)
+	return frames
+
+
 func _build_ui() -> UiArtConfig:
 	var ui := UiArtConfig.new()
-	ui.font = load("res://assets/ui/Font/MiKrollFantasy.ttf") as Font
+	ui.font = load("res://assets/ui/Font/Monocraft.otf") as Font
+	_prepare_pixel_font(ui.font)
 	ui.window_texture = load("res://assets/ui/Windows/window_1.png") as Texture2D
+	ui.tooltip_window_texture = load("res://assets/ui/Windows/window_105.png") as Texture2D
+	ui.tooltip_window_margin = 6
 	ui.button_texture = load("res://assets/ui/Windows/window_10.png") as Texture2D
 	ui.bar_bg = load("res://assets/ui/Bar/bar_00.png") as Texture2D
-	ui.bar_fill = load("res://assets/ui/Bar/bar_10.png") as Texture2D
+	ui.bar_fill = load("res://assets/ui/Bar/bar_21.png") as Texture2D
+	ui.unit_bar_bg = load("res://assets/ui/Bar/bar_01.png") as Texture2D
+	ui.unit_bar_fill = load("res://assets/ui/Bar/bar_19.png") as Texture2D
+	ui.type_bar_bg = load("res://assets/ui/Bar/bar_02.png") as Texture2D
+	ui.type_bar_fill_fairy = load("res://assets/ui/Bar/bar_20.png") as Texture2D
+	ui.type_bar_fill_familiar = load("res://assets/ui/Bar/bar_26.png") as Texture2D
+	ui.type_bar_fill_human = load("res://assets/ui/Bar/bar_human.png") as Texture2D
+	ui.ui_pixel_scale = 2
+	ui.type_bar_scale = ui.ui_pixel_scale
+	ui.window_pixel_scale = ui.ui_pixel_scale
+	ui.type_bar_size = Vector2(336, 32)
+	ui.type_bar_y = 10.0
+	ui.hp_bar_size = Vector2(262, 32)
+	ui.hp_bar_pos = Vector2(16, 46)
+	ui.gold_hud_pos = Vector2(286, 6)
+	ui.team_slot_size = Vector2(86, 86)
+	ui.team_icon_size = Vector2(103, 84)
+	ui.team_icon_y = 1.0
+	ui.team_icon_top_pad = 8.0
+	ui.team_slot_separation = 8
+	ui.team_slot_y = 552.0
+	ui.team_star_size = Vector2(22, 22)
+	ui.star_texture = load("res://assets/ui/Icons/star_sparkle.png") as Texture2D
+	ui.slot_window_texture = load("res://assets/ui/Windows/slot_window_8.png") as Texture2D
+	ui.slot_window_margin = 6
+	ui.upgrade_panel_width = 484.0
+	ui.upgrade_fill_alpha = 0.7
+	ui.upgrade_buy_size = Vector2(52, 52)
+	ui.upgrade_plus_font_size = 24
+	ui.upgrade_row_separation = 12
+	ui.upgrade_cost_icon_size = Vector2(32, 32)
+	ui.upgrade_cost_font_size = 16
+	ui.charisma_slot_size = Vector2(86, 86)
+	ui.tooltip_size = Vector2(560, 0)
+	ui.tooltip_wrap_width = 520.0
+	ui.upgrade_title_star_size = Vector2(22, 22)
+	ui.slot_plus_texture = load("res://assets/ui/Icons/slot_plus_blue.png") as Texture2D
+	ui.upgrade_arrow_texture = load("res://assets/ui/Icons/upgrade_arrow_gold.png") as Texture2D
+	ui.upgrade_arrow_size = Vector2(26, 22)
+	ui.upgrade_arrow_bob = 4.0
+	ui.upgrade_arrow_period = 0.7
+	ui.hp_bar_patch_left = 2
+	ui.hp_bar_patch_right = 2
+	ui.hp_bar_patch_top = 3
+	ui.hp_bar_patch_bottom = 3
+	ui.hp_fill_patch_left = 2
+	ui.hp_fill_patch_right = 2
+	ui.hp_fill_patch_top = 2
+	ui.hp_fill_patch_bottom = 3
+	ui.unit_hp_bar_size = Vector2(72, 16)
+	ui.unit_hp_bar_gap = 2.0
+	ui.unit_hp_bar_patch_left = 5
+	ui.unit_hp_bar_patch_right = 5
+	ui.unit_hp_bar_patch_top = 2
+	ui.unit_hp_bar_patch_bottom = 2
+	ui.unit_hp_fill_patch_left = 4
+	ui.unit_hp_fill_patch_right = 4
+	ui.unit_hp_fill_patch_top = 2
+	ui.unit_hp_fill_patch_bottom = 3
+	ui.unit_name_width = 160.0
+	ui.unit_name_height = 22.0
+	ui.unit_name_font_size = 18
+	ui.unit_name_gap = 2.0
+	ui.unit_arrow_gap = 0.0
+	ui.type_bar_patch_left = 3
+	ui.type_bar_patch_right = 3
+	ui.type_bar_patch_top = 2
+	ui.type_bar_patch_bottom = 2
+	ui.type_fill_patch_left = 3
+	ui.type_fill_patch_right = 3
+	ui.type_fill_patch_top = 2
+	ui.type_fill_patch_bottom = 3
+	ui.coin_frames = _coin_frames()
+	ui.coin_frame_seconds = 0.12
 	ui.tileset = load("res://assets/dungeon/character and tileset/Dungeon_Tileset.png") as Texture2D
 	ui.dungeon_room = _load_dungeon_room(ui.tileset)
 	ui.door_texture = ui.tileset

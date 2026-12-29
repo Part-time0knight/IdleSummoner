@@ -12,3 +12,6 @@ var species_id: StringName = &""
 var sheet: SpriteSheetRef
 var attack_style: StringName = &"melee"
 var display_scale: float = 3.0
+var pet_instance_id: int = 0
+var is_player_hero: bool = false
+var can_upgrade: bool = false

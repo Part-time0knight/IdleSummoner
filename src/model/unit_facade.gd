@@ -38,6 +38,7 @@ var formation_allies: int = 0
 var song_bonus: float = 0.0
 var song_left: float = 0.0
 var hero_def: HeroDef
+var inert: bool = false
 
 
 func setup_unit(id: int, unit_side: StringName, name: String, block: StatBlock, summoner: bool, hero: bool) -> void:
@@ -71,6 +72,21 @@ func restore_full() -> void:
 	ability_handler.reset()
 	damage_handler.damage_block = false
 	fsm.start(UnitFsm.APPEAR)
+	hp_changed.emit(unit_id, hp, stats.max_hp)
+
+
+func restore_combat() -> void:
+	hp = stats.max_hp
+	alive = true
+	stun_left = 0.0
+	skip_next_attack = false
+	auto_miss_next = false
+	charm_next = false
+	attack_speed_mod = 1.0
+	slow_left = 0.0
+	griffin_slow_uses = 0
+	damage_handler.damage_block = false
+	fsm.change_state(UnitFsm.COMBAT)
 	hp_changed.emit(unit_id, hp, stats.max_hp)
 
 
@@ -151,7 +167,7 @@ func tick_status(delta: float) -> void:
 
 
 func can_act() -> bool:
-	return alive and fsm.is_in(UnitFsm.COMBAT) and stun_left <= 0.0
+	return alive and not inert and fsm.is_in(UnitFsm.COMBAT) and stun_left <= 0.0
 
 
 func apply_damage(amount: float) -> float:

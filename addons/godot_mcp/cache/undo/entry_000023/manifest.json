@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://assets/ui/Font/Monocraft.otf.import)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000023/files/assets/ui/Font/Monocraft.otf.import",
+      "kind": "snapshot",
+      "path": "res://assets/ui/Font/Monocraft.otf.import"
+    }
+  ],
+  "id": "000023",
+  "timestamp": 1798558849.0,
+  "tool": "write_file"
+}

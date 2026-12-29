@@ -12,6 +12,10 @@
 [ext_resource type="Texture2D" uid="uid://dce637eq7tb1r" path="res://assets/dungeon/items and trap_animation/torch/side_torch_2.png" id="10_storch2"]
 [ext_resource type="Texture2D" uid="uid://077ok3oup4m3" path="res://assets/dungeon/items and trap_animation/torch/side_torch_3.png" id="11_storch3"]
 [ext_resource type="Texture2D" uid="uid://hdpntvyovupn" path="res://assets/dungeon/items and trap_animation/torch/side_torch_4.png" id="12_storch4"]
+[ext_resource type="Texture2D" uid="uid://b2dv2imgyisuc" path="res://assets/dungeon/items and trap_animation/flag/flag_1.png" id="13_flag1"]
+[ext_resource type="Texture2D" uid="uid://chlcy6676o5k6" path="res://assets/dungeon/items and trap_animation/flag/flag_2.png" id="14_flag2"]
+[ext_resource type="Texture2D" uid="uid://cdlcvfgyrrqkf" path="res://assets/dungeon/items and trap_animation/flag/flag_3.png" id="15_flag3"]
+[ext_resource type="Texture2D" uid="uid://bea4iu4bdrj3" path="res://assets/dungeon/items and trap_animation/flag/flag_4.png" id="16_flag4"]
 
 [resource]
 script = ExtResource("1_cfg")
@@ -23,7 +27,7 @@ tile_size = Vector2i(16, 16)
 display_scale = 3.0
 atlas_columns = 10
 atlas_rows = 10
-room_origin = Vector2(24, 64)
+room_origin = Vector2(24, 118)
 room_size = Vector2i(19, 10)
 north_face_rows = 1
 south_wall_rows = 1
@@ -39,11 +43,14 @@ corner_tl = Vector2i(0, 0)
 corner_tr = Vector2i(5, 0)
 corner_south_left = Vector2i(0, 4)
 corner_south_right = Vector2i(5, 4)
-field_row_y = 556.0
-upgrade_panel_pos = Vector2(984, 50)
-upgrade_panel_size = Vector2(280, 650)
+field_row_y = 598.0
+upgrade_panel_pos = Vector2(900, 8)
+upgrade_panel_size = Vector2(368, 700)
 front_torch_atlas = Vector2i(0, 9)
 side_torch_atlas = Vector2i(1, 9)
 front_torch_frames = Array[Texture2D]([ExtResource("5_torch1"), ExtResource("6_torch2"), ExtResource("7_torch3"), ExtResource("8_torch4")])
 side_torch_frames = Array[Texture2D]([ExtResource("9_storch1"), ExtResource("10_storch2"), ExtResource("11_storch3"), ExtResource("12_storch4")])
 torch_frame_seconds = 0.12
+flag_atlas = Vector2i(4, 7)
+flag_frames = Array[Texture2D]([ExtResource("13_flag1"), ExtResource("14_flag2"), ExtResource("15_flag3"), ExtResource("16_flag4")])
+flag_frame_seconds = 0.12

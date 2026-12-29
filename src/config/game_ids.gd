@@ -56,6 +56,26 @@ static func all_upgrade_stats(include_charisma: bool) -> Array[StringName]:
 	return stats
 
 
+static func type_fill_color(creature_type: StringName) -> Color:
+	match creature_type:
+		TYPE_FAIRY:
+			return Color(0.42, 0.86, 0.38)
+		TYPE_FAMILIAR:
+			return Color(0.38, 0.62, 0.98)
+		TYPE_HUMAN:
+			return Color(0.86, 0.86, 0.82)
+		_:
+			return Color.WHITE
+
+
+static func type_outline_color(creature_type: StringName) -> Color:
+	var fill := type_fill_color(creature_type)
+	var luma := fill.r * 0.299 + fill.g * 0.587 + fill.b * 0.114
+	if luma >= 0.55:
+		return Color(0.08, 0.05, 0.04)
+	return Color.WHITE
+
+
 static func type_display_name(creature_type: StringName) -> String:
 	match creature_type:
 		TYPE_FAIRY:

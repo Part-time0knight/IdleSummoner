@@ -1,12 +1,14 @@
 class_name DungeonRoomView
 extends Node2D
 
-## Рисует тайловую арену из JSON карты и анимированные факелы. Бой и ресурсы не считает.
+## Рисует тайловую арену из JSON карты, анимированные факелы и флаги. Бой и ресурсы не считает.
 
 var _config: DungeonRoomConfig
 var _void_layer: TileMapLayer
 var _room_root: Node2D
 var _map_layers: Array[TileMapLayer] = []
+var _room_origin: Vector2 = Vector2.ZERO
+var _room_pixel_size: Vector2 = Vector2.ZERO
 
 
 func setup(config: DungeonRoomConfig, viewport_size: Vector2) -> void:
@@ -29,10 +31,23 @@ func setup(config: DungeonRoomConfig, viewport_size: Vector2) -> void:
 	_void_layer.tile_set = tileset
 	_paint_void(viewport_size)
 	_paint_map(tileset)
-	_room_root.position = _config.room_origin
+	_room_pixel_size = _compute_room_pixel_size()
+	_room_origin = Vector2(
+		(viewport_size.x - _room_pixel_size.x) * 0.5,
+		(viewport_size.y - _room_pixel_size.y) * 0.5
+	)
+	_room_root.position = _room_origin
 	var scale_value := _config.display_scale
 	_void_layer.scale = Vector2(scale_value, scale_value)
 	_room_root.scale = Vector2(scale_value, scale_value)
+
+
+func room_origin() -> Vector2:
+	return _room_origin
+
+
+func room_pixel_size() -> Vector2:
+	return _room_pixel_size
 
 
 func set_room_visible(on: bool) -> void:
@@ -88,6 +103,10 @@ func _paint_map(tileset: TileSet) -> void:
 			if not torch_frames.is_empty():
 				_spawn_torch(layer, Vector2i(cell.x, cell.y), torch_frames)
 				continue
+			var flag_frames := _flag_frames_for(cell.atlas)
+			if not flag_frames.is_empty():
+				_spawn_flag(layer, Vector2i(cell.x, cell.y), flag_frames)
+				continue
 			layer.set_cell(
 				Vector2i(cell.x, cell.y),
 				map.godot_source_id,
@@ -113,11 +132,39 @@ func _torch_frames_for(atlas: Vector2i) -> Array[Texture2D]:
 	return empty
 
 
+func _flag_frames_for(atlas: Vector2i) -> Array[Texture2D]:
+	var empty: Array[Texture2D] = []
+	if _config == null:
+		return empty
+	if atlas == _config.flag_atlas:
+		return _config.flag_frames
+	return empty
+
+
 func _spawn_torch(layer: TileMapLayer, cell: Vector2i, frames: Array[Texture2D]) -> void:
 	var torch := TorchView.new()
 	torch.name = "Torch_%d_%d" % [cell.x, cell.y]
 	layer.add_child(torch)
 	torch.setup_torch(frames, _config.torch_frame_seconds, cell, _config.tile_size)
+
+
+func _spawn_flag(layer: TileMapLayer, cell: Vector2i, frames: Array[Texture2D]) -> void:
+	var flag := TorchView.new()
+	flag.name = "Flag_%d_%d" % [cell.x, cell.y]
+	layer.add_child(flag)
+	flag.setup_torch(frames, _config.flag_frame_seconds, cell, _config.tile_size)
+
+
+func _compute_room_pixel_size() -> Vector2:
+	if _config == null:
+		return Vector2.ZERO
+	var cells := _config.room_size
+	if _config.tilemap_map != null:
+		cells = Vector2i(_config.tilemap_map.width, _config.tilemap_map.height)
+	return Vector2(
+		float(cells.x * _config.tile_size.x) * _config.display_scale,
+		float(cells.y * _config.tile_size.y) * _config.display_scale
+	)
 
 
 func _cycle(options: Array[Vector2i], index: int) -> Vector2i:

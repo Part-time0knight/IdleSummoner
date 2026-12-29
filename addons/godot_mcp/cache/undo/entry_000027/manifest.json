@@ -1,0 +1,13 @@
+{
+  "args_summary": "edit_script",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000027/files/src/config/catalog_loader.gd",
+      "kind": "snapshot",
+      "path": "res://src/config/catalog_loader.gd"
+    }
+  ],
+  "id": "000027",
+  "timestamp": 1798571875.0,
+  "tool": "edit_script"
+}

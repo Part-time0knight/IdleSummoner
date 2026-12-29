@@ -1,0 +1,13 @@
+{
+  "args_summary": "setup_autoload",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000037/files/project.godot",
+      "kind": "snapshot",
+      "path": "res://project.godot"
+    }
+  ],
+  "id": "000037",
+  "timestamp": 1798575234.0,
+  "tool": "setup_autoload"
+}
