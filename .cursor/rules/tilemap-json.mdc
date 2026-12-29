@@ -1,0 +1,85 @@
+---
+description: Как читать JSON карты из HTML-редактора tools/map-editor и собирать по нему тайлы на сцене Godot
+alwaysApply: true
+---
+
+# JSON карты из редактора
+
+Карты рисуются в `tools/map-editor/` и сохраняются JSON формата `idle-summoner-tilemap`. Этот файл — конфиг карты. Его читает загрузчик конфига или вью сцены. Модель боя JSON не парсит. Вью не выдумывает тайлы, которых нет в файле.
+
+Редактор уже записал каждую клетку каждого слоя. Не восстанавливать карту догадками, не пропускать пустые клетки при чтении, не подменять `atlasX`/`atlasY` процедурными списками из `DungeonRoomConfig`.
+
+## Проверка файла
+
+Перед сборкой убедиться:
+
+- `format` равен `idle-summoner-tilemap`
+- `version` равен `1`
+- `tileSize` равен `16`
+- есть `width`, `height`, `tileset`, `layers`
+
+Если формат другой — остановиться и не собирать сцену.
+
+## Корень
+
+| Поле | Смысл |
+| --- | --- |
+| `width`, `height` | размер карты в клетках |
+| `tileSize` | сторона тайла в пикселях атласа |
+| `tileset.image` | путь к PNG относительно корня проекта |
+| `tileset.columns`, `tileset.rows` | сетка атласа |
+| `tileset.godotSourceId` | source id для `TileMapLayer.set_cell`, обычно `0` |
+| `layers` | слои снизу вверх по полю `order` |
+
+Атлас по умолчанию: `assets/dungeon/character and tileset/Dungeon_Tileset.png`, TileSet: `data/art/dungeon_tileset.tres`.
+
+## Слой
+
+- `id` — стабильный ключ (`void`, `floor`, `walls` или `layer_N`)
+- `name` — подпись
+- `order` — порядок отрисовки: меньше = ниже
+- `visible` — скрытый слой на сцене не показывать
+- `locked` — только для редактора, на сборку сцены не влияет
+- `cells` — плоский список длины `width * height`
+
+Один слой JSON = один `TileMapLayer`. Имя узла брать из `id` или `name`.
+
+## Клетка
+
+Клетки идут рядами: сначала `y = 0`, внутри ряда `x` слева направо. Индекс в массиве: `y * width + x`. Надёжнее брать `cell.x` и `cell.y` из самой записи.
+
+- `empty: true` — клетку слоя не ставить, `atlasX`/`atlasY`/`tileId`/`sourcePx` равны `null`
+- `empty: false` — ставить тайл атласа `(atlasX, atlasY)`
+- `tileId` — строка `"atlasX:atlasY"`, например `"6:0"`
+- `sourcePx` — прямоугольник в PNG: `{ x, y, w, h }`, где `x = atlasX * 16`, `y = atlasY * 16`
+
+Координаты клетки совпадают с Godot `Vector2i(x, y)`. Координаты атласа совпадают с `TileSetAtlasSource` (`6:0` в `dungeon_tileset.tres`).
+
+## Сборка TileMapLayer
+
+```gdscript
+if cell.empty:
+	continue
+layer.set_cell(
+	Vector2i(int(cell.x), int(cell.y)),
+	int(map.tileset.godotSourceId),
+	Vector2i(int(cell.atlasX), int(cell.atlasY))
+)
+```
+
+Порядок работы:
+
+1. Прочитать JSON.
+2. Создать `TileMapLayer` на каждый слой, отсортировать по `order`.
+3. Назначить TileSet проекта.
+4. Для каждой клетки с `empty: false` вызвать `set_cell`.
+5. Скрытый слой (`visible: false`) оставить в дереве, но `visible = false`.
+
+`sourcePx` нужен только если тайл ставится спрайтом, не через TileSet. Для текущей комнаты использовать `set_cell`.
+
+## Чего не делать
+
+- Не считать отсутствующую клетку полом или стеной.
+- Не циклически подставлять `floor_tiles` / `wall_*_tiles`, если в JSON уже есть конкретный атлас клетки.
+- Не менять JSON редактора при сборке сцены.
+- Не класть разбор JSON в кнопку HUD или в сервис боя.

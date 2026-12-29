@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://data/art/heroes/quixote.tres)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://data/art/heroes/quixote.tres"
+    }
+  ],
+  "id": "000011",
+  "timestamp": 1798492040.0,
+  "tool": "write_file"
+}

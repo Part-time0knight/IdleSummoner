@@ -1,0 +1,13 @@
+{
+  "args_summary": "set_node_properties(scene_path=res://src/bootstrap/main.tscn, node_path=.)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000018/files/src/bootstrap/main.tscn",
+      "kind": "snapshot",
+      "path": "res://src/bootstrap/main.tscn"
+    }
+  ],
+  "id": "000018",
+  "timestamp": 1798499324.0,
+  "tool": "set_node_properties"
+}

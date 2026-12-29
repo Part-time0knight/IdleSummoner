@@ -1,0 +1,13 @@
+{
+  "args_summary": "create_folder(path=res://src/config)",
+  "files": [
+    {
+      "is_dir": true,
+      "kind": "created",
+      "path": "res://src/config"
+    }
+  ],
+  "id": "000002",
+  "timestamp": 1798491760.0,
+  "tool": "create_folder"
+}

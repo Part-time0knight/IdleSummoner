@@ -1,0 +1,12 @@
+{
+  "args_summary": "create_script(path=res://src/config/sprite_sheet_ref.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://src/config/sprite_sheet_ref.gd"
+    }
+  ],
+  "id": "000004",
+  "timestamp": 1798491772.0,
+  "tool": "create_script"
+}

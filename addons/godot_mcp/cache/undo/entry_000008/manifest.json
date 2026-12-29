@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://assets/CREDITS.md)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://assets/CREDITS.md"
+    }
+  ],
+  "id": "000008",
+  "timestamp": 1798491773.0,
+  "tool": "write_file"
+}

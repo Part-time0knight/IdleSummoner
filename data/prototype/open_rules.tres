@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="OpenRules" format=3]
+
+[ext_resource type="Script" path="res://src/config/open_rules.gd" id="1_rules"]
+
+[resource]
+script = ExtResource("1_rules")
+comment = "prototype"
+described_ability_cooldown = 4.0
+khiara_entangle_chance = 0.2
+fox_extra_attack_chance_per_familiar = 0.1
+pikeman_pierce_chance = 0.25
+seasons_every_n_hits = 4
+seasons_exact_damage = 2.0
+unity_tie_break = Array[StringName]([&"companion", &"nature_chaos"])
+enemy_charisma = 6
+enemy_pet_count_base = 1
+enemy_pet_count_every_rooms = 5
+difficulty_upgrade_per_room = 1
+boss_extra_upgrades = 5
+room1_enemy_stat_scale = 0.45
+starter_pets_count_charisma = true
+starter_pets_start_on_field = true
+merge_between_fights_only = true
+merge_max_rank = 3
+combat_pause_enabled = false
+bear_rend_bonus_per_hit = 0.1
+bear_rend_bonus_cap = 1.0
+kitsune_reset_chance = 0.3
+griffin_as_slow = 0.3
+griffin_slow_ability_uses = 3
+pixie_stun_seconds = 2.0
+treant_iron_bark_reduction = 0.2
+treant_redirect_chance = 0.3
+nymph_song_damage_bonus = 0.1
+nymph_slow = 0.3
+nymph_slow_seconds = 6.0
+pikeman_formation_per_ally = 0.05
+archer_aimed_bonus = 0.5
+archer_double_chance = 0.3
+mage_shield_chance = 0.2
+swash_armor_ignore = 0.2
+swash_judgment_chance = 0.3
+companion_damage_per_level = 0.1
+nature_chaos_magic_per_level = 0.1
+appear_seconds = 0.25
+debug_skip_enabled = true

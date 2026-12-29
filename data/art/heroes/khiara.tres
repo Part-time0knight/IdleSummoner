@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SpriteSheetRef" format=3 uid="uid://c8khiara01ab2"]
+
+[ext_resource type="Script" uid="uid://dpftdcmdcdhwv" path="res://src/config/sprite_sheet_ref.gd" id="1_sheet"]
+[ext_resource type="Texture2D" uid="uid://bg0wsjchwrjsp" path="res://assets/characters/fairies/Outline/MiniDryadEnchantress.png" id="2_outline"]
+[ext_resource type="Texture2D" uid="uid://c6ucne8j2lnhy" path="res://assets/characters/fairies/Without outline/MiniDryadEnchantress.png" id="3_plain"]
+
+[resource]
+script = ExtResource("1_sheet")
+id = &"khiara"
+display_name = "Дриада Кхиара"
+sheet_outline = ExtResource("2_outline")
+sheet_plain = ExtResource("3_plain")

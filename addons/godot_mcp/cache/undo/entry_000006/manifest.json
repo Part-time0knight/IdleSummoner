@@ -1,0 +1,12 @@
+{
+  "args_summary": "create_script(path=res://src/config/art_pack_catalog.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://src/config/art_pack_catalog.gd"
+    }
+  ],
+  "id": "000006",
+  "timestamp": 1798491772.0,
+  "tool": "create_script"
+}

@@ -1,0 +1,12 @@
+{
+  "args_summary": "create_script(path=res://src/config/hero_art_catalog.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://src/config/hero_art_catalog.gd"
+    }
+  ],
+  "id": "000005",
+  "timestamp": 1798491772.0,
+  "tool": "create_script"
+}

@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://assets/README.md)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://assets/README.md"
+    }
+  ],
+  "id": "000007",
+  "timestamp": 1798491772.0,
+  "tool": "write_file"
+}

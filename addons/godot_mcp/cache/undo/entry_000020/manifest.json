@@ -1,0 +1,12 @@
+{
+  "args_summary": "create_scene(scene_path=res://src/view/dungeon_room.tscn)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://src/view/dungeon_room.tscn"
+    }
+  ],
+  "id": "000020",
+  "timestamp": 1798502969.0,
+  "tool": "create_scene"
+}

@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://data/art/heroes/khiara.tres)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://data/art/heroes/khiara.tres"
+    }
+  ],
+  "id": "000010",
+  "timestamp": 1798492039.0,
+  "tool": "write_file"
+}

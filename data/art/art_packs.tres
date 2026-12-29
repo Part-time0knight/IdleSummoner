@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ArtPackCatalog" format=3 uid="uid://c8artpackcat1"]
+
+[ext_resource type="Script" uid="uid://cm134tkvujky8" path="res://src/config/art_pack_catalog.gd" id="1_packs"]
+[ext_resource type="Resource" uid="uid://c8heroartcat1" path="res://data/art/hero_art.tres" id="2_heroes"]
+
+[resource]
+script = ExtResource("1_packs")
+dungeon_root = "res://assets/dungeon"
+ui_root = "res://assets/ui"
+fairies_root = "res://assets/characters/fairies"
+humans_root = "res://assets/characters/humans"
+familiar_animals_root = "res://assets/characters/familiars/forest_animals"
+familiar_mythical_root = "res://assets/characters/familiars/mythical"
+beastmen_root = "res://assets/characters/beastmen"
+heroes = ExtResource("2_heroes")

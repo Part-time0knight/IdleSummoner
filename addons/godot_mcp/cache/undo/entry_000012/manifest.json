@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://data/art/heroes/sly_fox.tres)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://data/art/heroes/sly_fox.tres"
+    }
+  ],
+  "id": "000012",
+  "timestamp": 1798492041.0,
+  "tool": "write_file"
+}

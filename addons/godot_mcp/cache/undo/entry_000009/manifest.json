@@ -1,0 +1,13 @@
+{
+  "args_summary": "create_folder(path=res://data/art/heroes)",
+  "files": [
+    {
+      "is_dir": true,
+      "kind": "created",
+      "path": "res://data/art/heroes"
+    }
+  ],
+  "id": "000009",
+  "timestamp": 1798492035.0,
+  "tool": "create_folder"
+}

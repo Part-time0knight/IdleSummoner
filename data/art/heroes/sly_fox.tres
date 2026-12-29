@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SpriteSheetRef" format=3 uid="uid://c8slyfox001ef"]
+
+[ext_resource type="Script" uid="uid://dpftdcmdcdhwv" path="res://src/config/sprite_sheet_ref.gd" id="1_sheet"]
+[ext_resource type="Texture2D" uid="uid://caa2whget43r7" path="res://assets/characters/beastmen/Outline/MiniFoxSwordsman-Sheet.png" id="2_outline"]
+[ext_resource type="Texture2D" uid="uid://3pfx8mbbcqsw" path="res://assets/characters/beastmen/Without Outline/MiniFoxSwordsman-Sheet.png" id="3_plain"]
+
+[resource]
+script = ExtResource("1_sheet")
+id = &"sly_fox"
+display_name = "Хитрый Лис"
+sheet_outline = ExtResource("2_outline")
+sheet_plain = ExtResource("3_plain")

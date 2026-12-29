@@ -1,0 +1,13 @@
+{
+  "args_summary": "delete_file(path=res://assets/characters/fairies/Outline/MiniDryadDeer.png...)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000015/files/assets/characters/fairies/Outline/MiniDryadDeer.png.import",
+      "kind": "deleted",
+      "path": "res://assets/characters/fairies/Outline/MiniDryadDeer.png.import"
+    }
+  ],
+  "id": "000015",
+  "timestamp": 1798492054.0,
+  "tool": "delete_file"
+}

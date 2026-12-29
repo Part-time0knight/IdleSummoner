@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://data/art/art_packs.tres)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://data/art/art_packs.tres"
+    }
+  ],
+  "id": "000014",
+  "timestamp": 1798492049.0,
+  "tool": "write_file"
+}

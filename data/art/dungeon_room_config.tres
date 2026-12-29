@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="DungeonRoomConfig" format=3 uid="uid://c8dungeonroomcfg"]
+
+[ext_resource type="Script" path="res://src/config/dungeon_room_config.gd" id="1_cfg"]
+[ext_resource type="Texture2D" uid="uid://c57qaob1wyrxu" path="res://assets/dungeon/character and tileset/Dungeon_Tileset.png" id="2_atlas"]
+[ext_resource type="TileSet" uid="uid://c8dungeontileset" path="res://data/art/dungeon_tileset.tres" id="3_tileset"]
+[ext_resource type="PackedScene" path="res://src/view/dungeon_room.tscn" id="4_scene"]
+[ext_resource type="Texture2D" uid="uid://cat0sshw6r6ct" path="res://assets/dungeon/items and trap_animation/torch/torch_1.png" id="5_torch1"]
+[ext_resource type="Texture2D" uid="uid://cmp4frnlluljh" path="res://assets/dungeon/items and trap_animation/torch/torch_2.png" id="6_torch2"]
+[ext_resource type="Texture2D" uid="uid://db37752xhxpyt" path="res://assets/dungeon/items and trap_animation/torch/torch_3.png" id="7_torch3"]
+[ext_resource type="Texture2D" uid="uid://ds6agnvy8k0te" path="res://assets/dungeon/items and trap_animation/torch/torch_4.png" id="8_torch4"]
+[ext_resource type="Texture2D" uid="uid://bwv65itno8opc" path="res://assets/dungeon/items and trap_animation/torch/side_torch_1.png" id="9_storch1"]
+[ext_resource type="Texture2D" uid="uid://dce637eq7tb1r" path="res://assets/dungeon/items and trap_animation/torch/side_torch_2.png" id="10_storch2"]
+[ext_resource type="Texture2D" uid="uid://077ok3oup4m3" path="res://assets/dungeon/items and trap_animation/torch/side_torch_3.png" id="11_storch3"]
+[ext_resource type="Texture2D" uid="uid://hdpntvyovupn" path="res://assets/dungeon/items and trap_animation/torch/side_torch_4.png" id="12_storch4"]
+
+[resource]
+script = ExtResource("1_cfg")
+atlas = ExtResource("2_atlas")
+tileset = ExtResource("3_tileset")
+room_scene = ExtResource("4_scene")
+map_json_path = "res://data/maps/map-19x10.json"
+tile_size = Vector2i(16, 16)
+display_scale = 3.0
+atlas_columns = 10
+atlas_rows = 10
+room_origin = Vector2(24, 64)
+room_size = Vector2i(19, 10)
+north_face_rows = 1
+south_wall_rows = 1
+floor_pattern_size = Vector2i(4, 3)
+void_tiles = Array[Vector2i]([Vector2i(8, 7)])
+floor_tiles = Array[Vector2i]([Vector2i(6, 0), Vector2i(7, 0), Vector2i(8, 0), Vector2i(9, 0), Vector2i(6, 1), Vector2i(7, 1), Vector2i(8, 1), Vector2i(9, 1), Vector2i(6, 2), Vector2i(7, 2), Vector2i(8, 2), Vector2i(9, 2)])
+wall_top_tiles = Array[Vector2i]([Vector2i(1, 0), Vector2i(2, 0), Vector2i(3, 0), Vector2i(4, 0)])
+wall_north_face_tiles = Array[Vector2i]([Vector2i(1, 1), Vector2i(2, 1), Vector2i(3, 1), Vector2i(4, 1)])
+wall_left_tiles = Array[Vector2i]([Vector2i(0, 1), Vector2i(0, 2), Vector2i(0, 3)])
+wall_right_tiles = Array[Vector2i]([Vector2i(5, 1), Vector2i(5, 2), Vector2i(5, 3)])
+wall_south_tiles = Array[Vector2i]([Vector2i(1, 4), Vector2i(2, 4), Vector2i(3, 4), Vector2i(4, 4)])
+corner_tl = Vector2i(0, 0)
+corner_tr = Vector2i(5, 0)
+corner_south_left = Vector2i(0, 4)
+corner_south_right = Vector2i(5, 4)
+field_row_y = 556.0
+upgrade_panel_pos = Vector2(984, 50)
+upgrade_panel_size = Vector2(280, 650)
+front_torch_atlas = Vector2i(0, 9)
+side_torch_atlas = Vector2i(1, 9)
+front_torch_frames = Array[Texture2D]([ExtResource("5_torch1"), ExtResource("6_torch2"), ExtResource("7_torch3"), ExtResource("8_torch4")])
+side_torch_frames = Array[Texture2D]([ExtResource("9_storch1"), ExtResource("10_storch2"), ExtResource("11_storch3"), ExtResource("12_storch4")])
+torch_frame_seconds = 0.12

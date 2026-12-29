@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Idle Summoner — редактор карты</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="toolbar">
+    <div class="brand">
+      <strong>Редактор карты</strong>
+      <span>тайлы 16×16</span>
+    </div>
+
+    <div class="tool-group" role="toolbar" aria-label="Инструменты">
+      <button type="button" id="tool-brush" class="tool-btn is-active" data-tool="brush" title="Кисть (B)">Кисть</button>
+      <button type="button" id="tool-group" class="tool-btn" data-tool="group" title="Кисть группы (G)">Группа</button>
+      <button type="button" id="tool-eraser" class="tool-btn" data-tool="eraser" title="Ластик (E)">Ластик</button>
+    </div>
+
+    <div class="tool-group">
+      <button type="button" id="btn-undo" title="Отмена (Ctrl+Z)">Отмена</button>
+      <button type="button" id="btn-redo" title="Повтор (Ctrl+Y)">Повтор</button>
+    </div>
+
+    <div class="tool-group">
+      <button type="button" id="btn-new">Новая</button>
+      <button type="button" id="btn-open">Открыть JSON</button>
+      <button type="button" id="btn-save">Сохранить JSON</button>
+      <input type="file" id="file-json" accept="application/json,.json" hidden>
+    </div>
+
+    <div class="tool-group zoom-group">
+      <button type="button" id="btn-zoom-out" title="Уменьшить">−</button>
+      <span id="zoom-label">3×</span>
+      <button type="button" id="btn-zoom-in" title="Увеличить">+</button>
+      <label class="check">
+        <input type="checkbox" id="chk-grid" checked>
+        Сетка
+      </label>
+    </div>
+
+    <p id="status" class="status">Загрузка тайлсета…</p>
+  </header>
+
+  <main class="workspace">
+    <aside class="panel palette-panel">
+      <div class="panel-head">
+        <h2>Тайлсет</h2>
+        <button type="button" id="btn-load-tileset">Загрузить PNG</button>
+        <input type="file" id="file-tileset" accept="image/png,image/*" hidden>
+      </div>
+      <p id="tileset-meta" class="meta">Атлас не загружен</p>
+      <p id="selection-meta" class="meta">Выбран тайл: нет</p>
+      <div class="palette-actions">
+        <button type="button" id="btn-reset-group" disabled>Сбросить группу</button>
+      </div>
+      <label class="panel-width-control">
+        Ширина панели
+        <input type="number" id="palette-panel-width" min="180" max="720" step="10" value="260">
+      </label>
+      <div class="palette-scroll">
+        <canvas id="palette-canvas" width="160" height="160"></canvas>
+      </div>
+      <p class="hint">Кисть: один тайл. Группа: клик добавляет или снимает тайл, рисуется случайный из выбранных.</p>
+      <div class="panel-resizer" id="palette-panel-resizer" title="Потяните, чтобы изменить ширину"></div>
+    </aside>
+
+    <section class="canvas-panel">
+      <canvas id="map-canvas"></canvas>
+      <p class="canvas-hint">ЛКМ — рисовать · СКМ или Пробел+ЛКМ — панорама · колесо — масштаб</p>
+    </section>
+
+    <aside class="panel layers-panel">
+      <div class="panel-head">
+        <h2>Карта</h2>
+      </div>
+      <form id="map-size-form" class="size-form">
+        <label>Ширина <input type="number" id="map-width" min="1" max="128" value="19"></label>
+        <label>Высота <input type="number" id="map-height" min="1" max="128" value="9"></label>
+        <button type="submit">Применить размер</button>
+      </form>
+
+      <div class="panel-head">
+        <h2>Слои</h2>
+        <button type="button" id="btn-add-layer">Добавить</button>
+      </div>
+      <ul id="layer-list" class="layer-list"></ul>
+      <div class="layer-actions">
+        <button type="button" id="btn-layer-up">Выше</button>
+        <button type="button" id="btn-layer-down">Ниже</button>
+        <button type="button" id="btn-rename-layer">Имя</button>
+        <button type="button" id="btn-delete-layer">Удалить</button>
+      </div>
+      <p class="hint">Рисуется только активный слой. Скрытый слой не виден, заблокированный не меняется.</p>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
